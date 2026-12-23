@@ -25,6 +25,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .next{flex:none;height:calc(28px + env(safe-area-inset-bottom));background:var(--nx);color:var(--nf);display:flex;justify-content:center;gap:8px;padding-top:4px;font-size:15px;font-weight:600}
 .count{border:0;background:none;padding:0;min-height:44px;text-align:left}
 .acts{display:flex;gap:8px}
+.where{display:flex;align-items:center;gap:12px}
+.where a{color:inherit}
+a.btn{display:grid;place-items:center;text-decoration:none}
 .ic{width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--fg) 14%,var(--bg));display:grid;place-items:center;padding:0}
 .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic[aria-pressed=true]{background:var(--fg);color:var(--bg)}
@@ -378,6 +381,10 @@ const I = {
 };
 const icon = (c,l,p,extra='') => `<button class="ic ${c}" aria-label="${l}" ${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></button>`;
 
+// Back to the list of all books. Progress is already saved, so leaving is always safe.
+const HOME='../index.html';
+const home=`<a class="ic home" draggable="false" href="${HOME}" aria-label="All books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>`;
+
 CARDS.forEach(c=>{ const p=PAL[c.pal]; c.bg=p[4]; c.fg=c.fg||'#FFF6E8'; c.ac=c.ask?c.fg:p[1]; });
 
 /* ---------- 5. STATE (kept on this device only) ---------- */
@@ -429,11 +436,11 @@ function render(){
     const nx=CARDS[i+1], css=`--bg:${c.bg};--fg:${c.fg};--ac:${c.ac||c.fg};--nx:${nx?(nx.ask?nx.bg:PAL[nx.pal][2]):c.bg};--nf:${nx?(nx.ask?nx.fg:'#14080C'):c.fg}`;
     const strip=`<div class="next">${c.hint||''}</div>`;
     if(c.end) return `<section class="card" data-i="${i}" style="${css}" aria-label="End of chapter 5"><div class="body"><div class="flow" id="end"></div></div>${strip}</section>`;
-    if(c.ask) return `<section class="card" data-i="${i}" style="${css}" aria-label="A question from us"><div class="top"><span>A question from us</span></div>
+    if(c.ask) return `<section class="card" data-i="${i}" style="${css}" aria-label="A question from us"><div class="top"><div class="where">${home}<span>A question from us</span></div></div>
       <div class="body"><div class="flow" style="gap:calc(28px*var(--s))"><h1>${c.ask}</h1><div class="opts">${c.opts.map((o,j)=>`<button class="opt" data-q="${c.id}" data-o="${j}" aria-pressed="${S.ans[c.id]===j}">${o}</button>`).join('')}</div><p class="small">Your answer stays on this device. Swipe up to skip.</p></div></div>
       <div class="foot"><span style="min-height:44px;display:grid;align-items:center">${c.back}</span></div>${strip}</section>`;
     return `<section class="card" data-i="${i}" style="${css}" aria-label="${ref(c)}">
-      <div class="top"><span>${ref(c)}</span>${icon('snd','Read aloud',I.mute,'aria-pressed="false"')}</div>
+      <div class="top"><div class="where">${home}<span>${ref(c)}</span></div>${icon('snd','Read aloud',I.mute,'aria-pressed="false"')}</div>
       <div class="body"><div class="flow">${text(c)}${c.note?`<p class="note"><b>Note from us (draft, not scripture)</b>${c.note}</p>`:''}</div></div>
       <div class="foot"><button class="count" aria-label="Card ${c.n} of ${N}. Show progress">${c.n} of ${N}</button><div class="acts">${icon('save','Save this card',I.save,`aria-pressed="${S.saved.includes(c.n)}"`)}${icon('open','Open in the book',I.book)}</div></div>${strip}</section>`;
   }).join('');
@@ -447,8 +454,8 @@ function end(){
   $('#end').innerHTML=`<h1 style="font-size:calc(60px*var(--s))">Chapter five, done.</h1>
     <p class="small" style="font-size:18px">${N} cards, 48 verses, about ${mins} minute${mins>1?'s':''} of reading.</p>
     ${list.length?`<div><p class="small" style="font-weight:600">Cards you saved</p><div class="saved">${list.map(c=>`<button data-go="${CARDS.indexOf(c)}">${c.name}<span>5:${ref(c).split(':')[1]}</span></button>`).join('')}</div></div>`:''}
-    <div class="opts"><button class="btn main" id="whole">Read the whole chapter</button><button class="btn" id="res">See test results</button><button class="btn" id="top">Back to the first card</button></div>
-    <p class="small">Chapter 6 is not built yet. This is a good place to stop.</p>`;
+    <div class="opts"><a class="btn main" href="${HOME}">All books</a><button class="btn" id="whole">Read the whole chapter</button><button class="btn" id="res">See test results</button><button class="btn" id="top">Back to the first card</button></div>
+    <p class="small">This is a good place to stop. When you want more, <a href="06.html" style="color:inherit;font-weight:600">open chapter 6</a>.</p>`;
 }
 
 // Share the screen: the picture gets the space above the words. Words shrink a little to make room for it,
@@ -561,7 +568,7 @@ function results(){
 
 /* ---------- 11. TAPS AND KEYS ---------- */
 app.addEventListener('click',e=>{
-  const q=s=>e.target.closest(s); if(dragged) return;
+  const q=s=>e.target.closest(s); if(dragged){ if(q('a')) e.preventDefault(); return; }   // a swipe that starts on a link is not a tap
   let b;
   if(b=q('.g')) meaning(b);
   else if(q('.snd')) synth?setSound(!sound):tip('This browser cannot read aloud');
