@@ -34,6 +34,7 @@ function head(t,{blush=0,mouth='smile',open=0,eyes,long=0,ear=1,look=0,nose=0,sw
 }
 /* The whole person. Feet at x,0. a and b are arm angles (0 hangs, 90 straight out, 180 up); bend folds the elbow; sit goes 0 to 1. */
 function kid(t,x,{s=1,w=1,leg=56,a=14,b=14,ba=0,bb=0,sit=0,walk=null,shirt=WHITE,pants=BLUE,y=0,lean=0,coat=0,face={}}={}){
+  if(shirt===BG) shirt=BG===WHITE?RED:WHITE;   // never lose the shirt against the background
   at(x,y,lean,s,()=>{
     const hip=-lerp(leg,34,sit)-6, sh=hip-62, W=26*w; if(face.long) at(0,sh-39,0,1,()=>mane(face.long,face.sway||0,face.hair));
     [-1,1].forEach(d=>{ const st=walk==null?0:Math.sin(walk+(d>0?Math.PI:0))*17, up=walk==null?0:Math.max(0,Math.cos(walk+(d>0?Math.PI:0)))*7, hx=d*11*w, fx=hx*1.05+st+sit*32;
@@ -83,7 +84,7 @@ const SCENES={
 };
 /* Draw one scene into a canvas that fills the space above the words. */
 function paint(cv,name,bg,t){
-  const W=cv.clientWidth,H=cv.clientHeight; if(!W||H<40) return; const dpr=Math.min(2,devicePixelRatio||1);
+  BG=bg; const W=cv.clientWidth,H=cv.clientHeight; if(!W||H<40) return; const dpr=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
   g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); const k=Math.min(W/360,H/306);
   g.fillStyle=mixc(bg,INK,.13); g.beginPath(); g.ellipse(W/2,H-13*k,Math.min(W*.46,176*k),11*k,0,0,TAU); g.fill();

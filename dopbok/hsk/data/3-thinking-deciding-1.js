@@ -1,0 +1,42 @@
+HSK.add({
+ id:'3-thinking-deciding-1',cover:'dongde',
+ words:{
+  dongde:{p:'dǒngde',m:'understand (a principle)',s:'他 懂得 怎么 照顾 自己 。',en:'He knows how to take care of himself.',order:1,
+   gap:['他 小 的时候 就 [懂得] 照顾 别人 。','忘记 认为 以为','Even as a child he knew how to care for others.']},
+  mingbai:{p:'míngbai',m:'understand; clear',s:'我 明白 你 的 意思 。',en:'I understand what you mean.',order:1,
+   gap:['老师 又 讲 了 一 遍 ， 我 终于 [明白] 了 。','以为 认为 认得','The teacher explained it again and I finally understood.']},
+  qingchu:{p:'qīngchu',m:'clear',s:'我 听 不 清楚 。',en:'I can’t hear clearly.',order:1,
+   gap:['你 说话 声音 太 小 ， 我 听 不 [清楚] 。','相信 认得 发现','You speak too quietly, I can’t hear you clearly.']},
+  liaojie:{p:'liǎojiě',m:'know well, understand',s:'我 想 多 了解 中国 文化 。',en:'I want to learn more about Chinese culture.',order:1,
+   gap:['我们 是 老 朋友 ， 我 很 [了解] 他 。','发现 清楚 以为','We’re old friends. I know him well.']},
+  rende:{p:'rènde',m:'recognise',s:'你 还 认得 我 吗 ？',en:'Do you still recognise me?',order:1,
+   gap:['十年 没 见 ， 他 都 不 [认得] 我 了 。','发现 以为 清楚','We hadn’t met for ten years and he no longer recognised me.']},
+  faxian:{p:'fāxiàn',m:'discover, find',s:'我 发现 钱包 不见 了 。',en:'I found that my wallet was missing.',order:1,
+   gap:['回家 以后 ， 我 [发现] 手机 不见 了 。','认得 了解 懂得','At home I found that my phone was missing.']},
+  renwei:{p:'rènwéi',m:'to think (an opinion)',s:'我 认为 这个 办法 很 好 。',en:'I think this is a good way to do it.',order:1,
+   gap:['我 [认为] 健康 比 钱 重要 。','认得 了解 忘记','I think health is more important than money.']},
+  yiwei:{p:'yǐwéi',m:'to think (wrongly)',s:'我 以为 你 走了 。',en:'I thought you’d left.',order:1,
+   gap:['我 [以为] 今天 是 星期六 ， 其实 是 星期五 。','认得 了解 明白','I thought today was Saturday, but it’s Friday.'],
+   right:['我 以为 他 是 老师 ， 其实 他 是 学生 。','我 认为 他 是 老师 ， 其实 他 是 学生 。','I thought he was a teacher, but actually he’s a student.','以为 is for something you thought wrongly. 认为 is for an opinion.']},
+  xiangxin:{p:'xiāngxìn',m:'believe',s:'我 相信 你 能 做到 。',en:'I believe you can do it.',order:1,
+   gap:['他 常常 说 假话 ， 我 不 [相信] 他 。','清楚 明白 以为','He often tells lies. I don’t believe him.']},
+  wangji:{p:'wàngjì',m:'forget',s:'我 忘记 带 钥匙 了 。',en:'I forgot to bring my keys.',order:1,
+   gap:['别 [忘记] 带 钥匙 ！','认得 明白 清楚','Don’t forget to bring your keys!']}
+ },
+ match:'mingbai qingchu faxian xiangxin wangji',
+ story:{title:'认错人了',en1:'Mistaken identity',s:'昨天 我 在 路上 看见 一个 人 ， 我 以为 他 是 我 的 同学 。 我 说 ： 你 还 认得 我 吗 ？ 他 说 ： 对不起 ， 我 不 明白 你 的 意思 。 我 看清楚 以后 ， 发现 他 不 是 我 的 同学 ！ 我 说 ： 对不起 ， 我 认错 人 了 。 他 笑着 说 ： 没关系 ， 我 相信 你 。 后来 我们 聊了 很 久 ， 越来越 了解 对方 。 我 不会 忘记 那 一天 。 我 认为 ， 认错 人 也 不 是 坏事 ！',
+  en:'Yesterday I saw someone on the street and thought he was my classmate. I said: do you still recognise me? He said: sorry, I don’t understand what you mean. When I looked closely, I found he wasn’t my classmate! I said: sorry, I mistook you for someone else. He smiled: never mind, I believe you. Then we chatted for a long time and got to know each other better and better. I won’t forget that day. I think mistaking someone isn’t always a bad thing!'},
+ ask:{q:'那个 人 是 他 的 同学 吗 ？',a:'不 是',o:["是", "他 忘记 了"],en:'Was that person his classmate? No.'},
+ scenes:{
+  dongde(t){ kid(t,-60,{shirt:RED,a:60,ba:-40,face:{eyes:'happy'}}); D.bulb(-60,-198,1,1); const it=[()=>D.bowl(0,14,.5,BLUE),()=>D.brush(-24,8,-14,.44),()=>at(0,24,0,.3,()=>D.shirt(0,0,1,BLUE))]; it.forEach((f,i)=>{ const u=Math.max(.7,pop(cyc(t,5),.3+i*.6)); at(84,-226+i*76,0,u,()=>{ dot(0,0,34,WHITE); f(); }); }); },
+  mingbai(t){ const c=cyc(t,4.6), ok=c>1.8; kid(t,-20,{s:1.08,shirt:BLUE,a:ok?150:120,ba:ok?0:112,face:{open:ok?.5:0,mouth:'flat',eyes:ok?'happy':undefined}}); if(ok) D.bulb(-20,-208,1.4,1); else txt('?',-20,-222,56); },
+  qingchu(t){ const u=.5+.5*Math.sin(t*1.5); [-74,74].forEach(x=>{ dot(x,-150,66,WHITE); arc(x,-150,66,0,TAU,11,INK); }); line([[-12,-156],[12,-156]],10,INK); [-74,74].forEach((x,i)=>{ if(i) txt('A',x,-122,80); else { fade(.28,()=>[-10,-4,4,10].forEach(d=>txt('A',x+d*(1-u*.4),-122+d*.5,80))); } }); D.tick(122,-60,1.2); },
+  liaojie(t){ kid(t,-84,{s:.94,shirt:RED,a:66,ba:20,face:{look:4}}); kid(t,72,{s:.94,shirt:BLUE,face:{look:-4,eyes:'happy'}}); const it=[()=>D.note(2,10,1,INK),()=>D.ball(0,0,14,'foot'),()=>D.bowl(0,14,.4,RED),()=>heart(0,4,.8,RED)]; it.forEach((f,i)=>{ const a=Math.PI*1.08+i*.62; at(72+Math.cos(a)*92,-130+Math.sin(a)*106,0,Math.max(.6,pop(cyc(t,6),.2+i*.5)),()=>{ dot(0,0,25,WHITE); f(); }); }); },
+  rende(t){ D.photo(-104,-88,.86,-6,()=>{ kid(t,-18,{s:.42,shirt:RED}); kid(t,20,{s:.42,shirt:BLUE}); }); kid(t,30,{s:.94,shirt:RED,a:84,ba:-6,face:{look:4,open:.5}}); kid(t,130,{s:.94,shirt:BLUE,b:60,bb:60,face:{look:-4,eyes:'happy'}}); const [x,y]=H(30,.94); if(t%2<1.3) txt('!',80,-222,52,RED); },
+  faxian(t){ const c=cyc(t,4.4), f=c>1.8; D.ground(BROWN,26); box(-400,-30,800,8,0,GREEN); kid(t,-70,{y:-24,shirt:YEL,lean:10,a:76,ba:0,face:{look:5,open:f?.6:0}}); const x=lerp(-10,70,soft(c/1.6)); at(x,-88,0,1.1,()=>{ line([[-22,22],[-50,50]],13,INK); fade(.4,()=>dot(0,0,30,WHITE)); arc(0,0,30,0,TAU,8,INK); }); D.coin(72,-36,f?22:12); if(f) rays(72,-40,40,.8,7,RED,Math.PI,TAU); },
+  renwei(t){ D.say(t,()=>{ D.tick(-40,-90,1.3); line([[0,-90],[74,-90]],9,INK); line([[-62,-48],[70,-48]],9,GREY); },{k:{shirt:RED,a:110,ba:46},f:{eyes:'open'}}); },
+  yiwei(t){ const c=cyc(t,5.4), n=c>2.6; kid(t,-96,{s:.96,shirt:RED,a:n?120:110,ba:n?110:50,face:{look:4,open:n?.6:0}}); if(!n){ D.bubble(62,-130,190,140,-1,WHITE,1); D.cat(62,-138,.86,t); } else { D.dog(76,-6,1.4,t,'#F08A3C'); D.no(132,-210,1.4); } },
+  xiangxin(t){ kid(t,-62,{shirt:RED,a:72,ba:4,face:{look:4,eyes:'happy'}}); kid(t,62,{shirt:BLUE,b:72,bb:4,face:{look:-4,eyes:'happy'}}); heart(0,-196+wave(t,1.8,4),1.7,RED); D.tick(0,-204+wave(t,1.8,4),.001); },
+  wangji(t){ D.door(96,0,86,190); const c=cyc(t,5); kid(t,14,{s:.98,shirt:BLUE,a:c>1.4?120:60,ba:c>1.4?110:20,face:{open:c>1.4?.5:0,mouth:'sad',look:c>1.4?-3:4}}); D.table(-124,96,66); at(-124,-72,0,1,()=>{ arc(-14,-8,12,0,TAU,6,YEL); line([[-2,-8],[30,-8],[30,2]],6,YEL); line([[20,-8],[20,0]],5,YEL); }); if(c>1.4){ D.arrow(-60,-170,-104,-104,7,RED); txt('!',14,-222,52,RED); } }
+ }
+});

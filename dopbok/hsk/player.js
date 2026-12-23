@@ -10,11 +10,11 @@ function plan(d){
   const names=CHAPTERS.find(c=>c.id===d.id).words, ids=Object.keys(names), n=ids.length, many=x=>!x?[]:Array.isArray(x[0])?x:[x];
   const jobs=ids.map((w,i)=>{ const o=d.words[w], han=d.han||i%2, by=k=>[2,4,1,3,5].map(q=>ids[(i+q)%n]).filter((x,j,a)=>x!==w&&a.indexOf(x)===j).slice(0,3).map(k);
     const see=o.see?{k:'see',w,a:o.is||names[w].split(' / ')[0],o:o.see.split(' ')}:null, listen={k:'listen',w,a:han?names[w]:o.m,o:by(x=>han?names[x]:d.words[x].m)};
-    const gaps=many(o.gap).map(([s,x,en])=>({k:'gap',w,s,o:x.split(' '),en})), rights=many(o.right).map(([a,x,en,why])=>({k:'right',w,a,x,en,why})), order=o.order?[{k:'order',w}]:[];
+    const gaps=many(o.gap).map(([s,x,en])=>({k:'gap',w,s,o:x.split(' ').map(shown),en})), rights=many(o.right).map(([a,x,en,why])=>({k:'right',w,a,x,en,why})), order=o.order?[{k:'order',w}]:[];
     const first=see&&i%3!==1?see:listen, second=rights[0]||(see&&first===listen?see:null);
     const all=[first,second,gaps[0],...order,rights[1],gaps[1]].filter(Boolean); (d.pool??=[]).push(...all,...(see&&!all.includes(see)?[see]:[]));
     return n<5?all:[i%3===2&&order[0]||first,rights[0],gaps[0],n<8&&order[0]].filter((x,j,a)=>x&&a.indexOf(x)===j); });   // the rest of the pool is kept for the daily review
-  const feed=[{k:'cover',scene:d.cover||ids[0],bg:d.words[d.cover||ids[0]].bg}], due=[];
+  const feed=[{k:'cover',scene:d.cover||ids[0],bg:SKY[CHAPTERS.findIndex(c=>c.id===d.id)%7]}], due=[];
   ids.forEach((w,i)=>{ feed.push({k:'meet',w}); jobs[i].forEach((j,q)=>due.push([i+1+q*2,q,j])); due.sort((a,b)=>a[0]-b[0]||b[1]-a[1]); let room=i<1?0:i===n-1?0:jobs.flat().length>n*2.2?2+i%2:2; while(room-->0&&due.length&&due[0][0]<=i+.99) feed.push(due.shift()[2]); });
   if(d.match) due.splice(Math.ceil(due.length/2),0,[0,0,{k:'match',w:d.match.split(' ')}]);
   due.forEach(x=>feed.push(x[2])); if(d.story) feed.push({k:'story',...d.story}); if(d.ask) feed.push({k:'ask',...d.ask});
@@ -51,13 +51,14 @@ addEventListener('click',e=>{ if(unlocked) return; unlocked=true; if(!player.pau
 
 /* ---------- TEXT ---------- */
 const esc=s=>s.replace(/"/g,'&quot;');
-const plain=s=>s.replace(/[\[\]\s]/g,'');
+const shown=t=>t.replace(/~[^\s\]]+/g,'');   // 得~děi is written 得 but has its own entry in the dictionary
+const plain=s=>shown(s).replace(/[\[\]\s]/g,'');
 // Words become tappable, and punctuation sticks to the word before it.
 function zh(s,mark,hole){
   const ts=s.split(' '); let h='';
   for(let i=0;i<ts.length;i++){ let t=ts[i], after=''; while(ts[i+1]&&PUNCT.test(ts[i+1])) after+=ts[++i];
     const gap=t[0]==='['; if(gap) t=t.slice(1,-1);
-    const w=gap&&hole?'<span class="hole">&nbsp;</span>':`<span class="tk${gap||(mark&&mark.includes(t))?' new':''}" data-t="${esc(t)}"><ruby>${t}<rt>${DICT[t]?.p||''}</rt></ruby></span>`;
+    const w=gap&&hole?'<span class="hole">&nbsp;</span>':`<span class="tk${gap||(mark&&mark.includes(shown(t)))?' new':''}" data-t="${esc(t)}"><ruby>${shown(t)}<rt>${DICT[t]?.p||''}</rt></ruby></span>`;
     h+=after?`<span class="nb">${w}${after}</span>`:w; }
   return h;
 }
@@ -99,13 +100,13 @@ function html(c){
     <div class="sen">${playBtn('s','Hear the sentence')}<div><p class="zh" lang="zh-CN">${zh(w.s,marks(c))}</p><p class="en">${w.en}</p></div></div></div>`; }
   case 'see': c.list=shuffle([c.a,...c.o]); return `${topBar(c)}<div class="pic see"><canvas aria-hidden="true"></canvas></div><div class="flow"><h1>Which word fits the picture?</h1><div class="opts" lang="zh-CN">${c.list.map(optBtn).join('')}</div>${idle}</div>`;
   case 'listen': { c.list=shuffle([c.a,...c.o]); const han=/[\u4e00-\u9fff]/.test(c.a); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>${han?'Which word do you hear?':'What does it mean?'}</h1>${playBtn('w','Play the word','big')}<div class="opts${han?'':' en'}">${c.list.map(optBtn).join('')}</div>${idle}</div>`; }
-  case 'gap': c.list=shuffle([c.a=c.s.match(/\[(.+?)\]/)[1],...c.o]); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Fill the gap</h1><p class="zh sentence" lang="zh-CN" style="font-size:calc(31px*var(--s))">${zh(c.s,null,true)}</p><div class="opts" lang="zh-CN">${c.list.map(optBtn).join('')}</div>${idle}</div>`;
-  case 'right': c.list=shuffle([c.a,c.x]); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Which sentence is correct?</h1><p class="en">${c.en}</p><div class="opts one" lang="zh-CN">${c.list.map((o,i)=>optBtn(o.replace(/ /g,''),i)).join('')}</div>${idle}</div>`;
+  case 'gap': c.list=shuffle([c.a=shown(c.s.match(/\[(.+?)\]/)[1]),...c.o]); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Fill the gap</h1><p class="zh sentence" lang="zh-CN" style="font-size:calc(31px*var(--s))">${zh(c.s,null,true)}</p><div class="opts" lang="zh-CN">${c.list.map(optBtn).join('')}</div>${idle}</div>`;
+  case 'right': c.list=shuffle([c.a,c.x]); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Which sentence is correct?</h1><p class="en">${c.en}</p><div class="opts one" lang="zh-CN">${c.list.map((o,i)=>optBtn(plain(o),i)).join('')}</div>${idle}</div>`;
   case 'order': { c.want=w.s.split(' ').filter(t=>!PUNCT.test(t)); do c.list=shuffle(c.want); while(c.list.join()===c.want.join()); c.got=[];
-    return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Build the sentence</h1><p class="en" style="font-size:calc(20px*var(--s))">${w.en}</p><div class="line" lang="zh-CN"></div><div class="pool" lang="zh-CN">${c.list.map((t,i)=>`<button class="chip" data-i="${i}">${t}</button>`).join('')}</div>${idle}</div>`; }
+    return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Build the sentence</h1><p class="en" style="font-size:calc(20px*var(--s))">${w.en}</p><div class="line" lang="zh-CN"></div><div class="pool" lang="zh-CN">${c.list.map((t,i)=>`<button class="chip" data-i="${i}">${shown(t)}</button>`).join('')}</div>${idle}</div>`; }
   case 'match': { c.left=shuffle(c.w); c.rightSide=shuffle(c.w); const b=BOOKS[c.book].words; return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>Match the pairs</h1><div class="opts en">${c.left.map((k,i)=>`<button class="opt" lang="zh-CN" style="font-size:calc(${chapter.words[k].length>5?18:chapter.words[k].length>3?21:26}px*var(--s))" data-m="z${k}">${chapter.words[k]}</button><button class="opt" data-m="e${c.rightSide[i]}">${b[c.rightSide[i]].m}</button>`).join('')}</div><div class="fb idle" style="min-height:calc(64px*var(--s))" aria-live="polite">Tap a word, then its meaning.</div></div>`; }
-  case 'story': return `${topBar(c)}<div class="gapfill"></div><div class="flow story"><div class="pn">${playBtn('story','Hear the story')}<p lang="zh-CN">${c.title.replace(/ /g,'')}</p></div><p class="zh" lang="zh-CN">${zh(c.s,Object.keys(chapter.words).flatMap(k=>marks({book:ID,w:k})))}</p><button class="btn" data-do="english">Show the English</button></div>`;
-  case 'ask': c.list=shuffle([c.a,...c.o]); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>About the story</h1><p class="zh" lang="zh-CN">${zh(c.q)}</p><div class="opts one" lang="zh-CN">${c.list.map((o,i)=>optBtn(o.replace(/ /g,''),i)).join('')}</div>${idle}</div>`;
+  case 'story': return `${topBar(c)}<div class="gapfill"></div><div class="flow story"><div class="pn">${playBtn('story','Hear the story')}<p lang="zh-CN">${plain(c.title)}</p></div><p class="zh" lang="zh-CN">${zh(c.s,Object.keys(chapter.words).flatMap(k=>marks({book:ID,w:k})))}</p><button class="btn" data-do="english">Show the English</button></div>`;
+  case 'ask': c.list=shuffle([c.a,...c.o]); return `${topBar(c)}<div class="gapfill"></div><div class="flow"><h1>About the story</h1><p class="zh" lang="zh-CN">${zh(c.q)}</p><div class="opts one" lang="zh-CN">${c.list.map((o,i)=>optBtn(plain(o),i)).join('')}</div>${idle}</div>`;
   case 'end': case 'done': return `${topBar(c)}${pic}<div class="flow" id="end"></div>`;
   }
 }
@@ -171,7 +172,7 @@ function pair(el,b){ if(b.classList.contains('good')) return; const s=el.querySe
 
 /* ---------- WORD TIP AND PANEL ---------- */
 let tipT; function tipOff(){ clearTimeout(tipT); $('#tip').classList.remove('open'); }
-function tip(t){ const d=DICT[t]; if(!d) return; $('#tip').innerHTML=`<b lang="zh-CN">${t}</b><i>${d.p}</i><span>${d.m}</span>`; $('#tip').classList.add('open'); clearTimeout(tipT); tipT=setTimeout(tipOff,4000); if(P.sound) say(t); }
+function tip(t){ const d=DICT[t]; if(!d) return; $('#tip').innerHTML=`<b lang="zh-CN">${shown(t)}</b><i>${d.p}</i><span>${d.m}</span>`; $('#tip').classList.add('open'); clearTimeout(tipT); tipT=setTimeout(tipOff,4000); if(P.sound) say(shown(t)); }
 let from; function open(h){ from=document.activeElement; hush(); tipOff(); sheet.innerHTML=h; sheet.inert=false; sheet.scrollTop=0; sheet.classList.add('open'); $('#shade').classList.add('open'); feed.inert=true; sheet.querySelector('button')?.focus({preventScroll:true}); }
 function close(){ sheet.classList.remove('open'); sheet.inert=true; feed.inert=false; $('#shade').classList.remove('open'); from?.focus?.({preventScroll:true}); }
 $('#shade').onclick=close;

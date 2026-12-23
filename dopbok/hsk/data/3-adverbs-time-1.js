@@ -1,0 +1,41 @@
+HSK.add({
+ id:'3-adverbs-time-1',han:1,cover:'gang',
+ words:{
+  gang:{p:'gāng',m:'just (a moment ago)',s:'我 刚 到 家 。',en:'I just got home.',order:1,
+   gap:['我 [刚] 起床 ， 还 没 吃 早饭 。','直到 然后 最后','I just got up and haven’t had breakfast yet.']},
+  ganggang:{p:'gānggāng',m:'just, just now',s:'他 刚刚 走 。',en:'He just left.',
+   gap:['他 [刚刚] 还 在 这里 ， 现在 不见 了 。','马上 直到 然后','He was here just now, and now he’s gone.']},
+  gangcai:{p:'gāngcái',m:'just now, a moment ago',s:'刚才 你 去 哪儿 了 ？',en:'Where did you go just now?',
+   gap:['[刚才] 谁 给 你 打电话 了 ？','马上 终于 直到','Who called you just now?'],
+   right:['刚才 你 去 哪儿 了 ？','刚 你 去 哪儿 了 ？','Where did you go just now?','刚才 is a time noun and can come before the subject. 刚 must come right before the verb.']},
+  mashang:{p:'mǎshàng',m:'immediately',s:'我 马上 来 。',en:'I’m coming right away.',
+   gap:['请 等 一下 ， 我 [马上] 到 ！','刚才 直到 终于','Please wait, I’ll be there right away!']},
+  turan:{p:'tūrán',m:'suddenly',s:'突然 下雨 了 。',en:'It suddenly started raining.',
+   gap:['天气 很 好 ， 可是 [突然] 下雨 了 。','直到 一直 马上','The weather was nice, but suddenly it started raining.']},
+  you4:{p:'yòu',m:'again (already happened)',s:'他 又 迟到 了 。',en:'He was late again.',order:1,
+   gap:['他 昨天 迟到 了 ， 今天 [又] 迟到 了 。','才 刚 直到','He was late yesterday, and he was late again today.'],
+   right:['他 昨天 来了 ， 今天 又 来了 。','他 昨天 来了 ， 今天 再 来了 。','He came yesterday and came again today.','又 is for something that already happened again. 再 is for something still to come.']},
+  cai:{p:'cái',m:'only then, not until',s:'他 十点 才 来 。',en:'He didn’t come until ten.',order:1,
+   gap:['八点 上课 ， 他 八点半 [才] 来 。','又 就 马上','Class starts at eight, and he didn’t come until half past.'],
+   right:['他 十点 才 来 。','他 十点 才 来了 。','He didn’t come until ten.','A sentence with this 才 usually has no 了 at the end.']},
+  zhidao:{p:'zhídào',m:'until',s:'他 直到 十二点 才 睡 。',en:'He didn’t sleep until twelve.',order:1,
+   gap:['他 [直到] 十点 才 起床 。','马上 终于 突然','He didn’t get up until ten.']},
+  zhongyu:{p:'zhōngyú',m:'finally (after waiting)',s:'考试 终于 结束 了 。',en:'The exam is finally over.',order:1,
+   gap:['等 了 一个 小时 ， 车 [终于] 来了 。','马上 刚才 直到','After an hour’s wait, the bus finally came.']}
+ },
+ match:'gang mashang turan cai zhongyu',
+ story:{title:'弟弟回来了',en1:'He’s back',s:'昨天晚上 ， 我 刚 到 家 ， 突然 下雨 了 。 妈妈 问 ： 弟弟 刚才 去 哪儿 了 ？ 我 说 ： 他 去 买 牛奶 了 ， 马上 回来 。 我们 一直 等 ， 直到 九点 ， 弟弟 才 回来 。 他 没 带 伞 ， 衣服 又 脏 了 。 妈妈 说 ： 你 终于 回来 了 ！',
+  en:'Last night I had just got home when it suddenly started raining. Mum asked: where did your brother go just now? I said: he went to buy milk, he’ll be right back. We kept waiting, and he didn’t come back until nine. He hadn’t taken an umbrella, and his clothes were dirty again. Mum said: you’re finally back!'},
+ ask:{q:'弟弟 去 买 什么 了 ？',a:'牛奶',o:["雨 伞", "蛋糕"],en:'What did the brother go to buy? Milk.'},
+ scenes:{
+  gang(t){ const w=walkTo(t,5,-190,-10,1.6); D.door(-128,1,74,170); kid(t,w.x,{shirt:RED,walk:w.walk,a:w.done?120:20,ba:w.done?50:0,face:{open:w.done?.4:0,eyes:w.done?'happy':undefined}}); D.sofa(112,130); D.clock(40,-238,34,6,1); },
+  ganggang(t){ const c=cyc(t,5), x=lerp(20,230,clamp((c-.4)/1.8)); D.door(112,clamp(1-(c-2)/.6),80,176); if(c<2.1) kid(t,x,{shirt:BLUE,walk:t*9,s:.92}); kid(t,-104,{shirt:RED,a:c>2.2?100:20,ba:c>2.2?40:0,s:.92,face:{look:4,open:c>2.2?.5:0}}); if(c<2.6) [0,1,2].forEach(i=>fade(1-Math.abs(c-1.8+i*.2),()=>dot(20+i*22,-10,8,WHITE))); },
+  gangcai(t){ D.clock(0,-168,86,3,30-Math.min(20,cyc(t,4)*9)); const a=cyc(t,4)<2.3; g.strokeStyle=RED; g.lineWidth=9; g.lineCap='round'; g.beginPath(); g.arc(0,-168,112,-1.1,-2.4,true); g.stroke(); D.arrow(-72,-250,-86,-238,9,RED); txt('?',0,-22,64); },
+  mashang(t){ const x=((t*150)%440)-220; kid(t,x,{shirt:RED,lean:9,walk:t*14,a:60+Math.sin(t*14)*30,ba:60,b:-50+Math.sin(t*14)*30,bb:-50,face:{look:4,open:.3}}); D.lines(x-122,-150); },
+  turan(t){ const c=cyc(t,5), r=c>1.6; if(!r) D.sun(96,-236,26,t); else { D.cloud(-60,-252,1.4,'#8A8FA8'); D.cloud(80,-250,1.3,'#8A8FA8'); D.rain(t,-170,170,-230,-6,46); } kid(t,0,{shirt:RED,a:r?150:20,b:r?150:20,face:{open:r?.7:0,look:r?0:4}}); if(blip(c,1.55,1.8)) fill('M20-290L-24-190H6L-14-110L44-214H12L34-290z',YEL); },
+  you4(t){ const c=cyc(t,6), k=c<3?0:1; [0,1].forEach(i=>fade(i<=k?1:.25,()=>{ box(i?14:-164,-276,150,130,12,WHITE); D.clock(i?56:-122,-212,34,8,20); kid(t,i?122:-56,{s:.44,y:-152,shirt:RED,a:60,ba:60,lean:8,face:{open:.5}}); })); at(0,-76,0,1.1,()=>{ arc(0,0,38,-1.2,3.6,10,RED); D.arrow(-30,-20,-37,-4,10,RED); }); txt('2×',0,-64,34); },
+  cai(t){ D.clock(-88,-190,70,10,0); const w=walkTo(t,5,210,84,2); kid(t,w.x,{shirt:RED,walk:w.walk,a:20,b:w.done?120:30,bb:w.done?50:0,face:{look:-4,mouth:w.done?'sad':'smile'}}); D.table(-88,130,60); D.behind(60,()=>kid(t,-88,{y:44,s:.7,shirt:BLUE,face:{eyes:'tired',mouth:'flat'}})); },
+  zhidao(t){ D.night('#1D2044cc'); const m=cyc(t,5); D.clock(-112,-222,46,9+m*.6,m*36); if(m<4.2) D.lamp(120,1,.8); at(0,0,0,.95,()=>D.bed(t,0,-20,{eyes:m<4.2?'open':'shut'})); if(m>4.2) D.zz(t,-40,-120); },
+  zhongyu(t){ const w=walkTo(t,6,-210,60,3); line([[96,0],[96,-150]],6,INK); fill('M99-150H160V-104H99z',RED); D.star(130,-127,14,YEL); kid(t,w.x,{shirt:BLUE,walk:w.walk,lean:w.done?0:8,a:w.done?150:30,b:w.done?150:24,face:{eyes:w.done?'happy':'tired',open:w.done?.6:.2}}); if(w.done) D.confetti(t); else D.drops(t,w.x,-180,48); }
+ }
+});

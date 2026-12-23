@@ -21,15 +21,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #2F5BEA;outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{max-width:640px;margin:0 auto;padding:0 24px}
-#hero{background:#FFD23F;padding-bottom:28px}
-#hero .wrap{position:relative}
-#hero h1{padding-top:calc(20px + env(safe-area-inset-top));font-size:72px;line-height:1;font-weight:800;letter-spacing:-.04em}
-#pic{display:block;width:100%;height:230px;margin-top:-22px}
-#now h2{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.025em}
-#now p{margin:6px 0 16px}
+#hero{position:relative;background:#FFD23F;transition:background .35s}
+#hero h1{position:absolute;z-index:1;left:max(24px,calc(50% - 296px));top:calc(20px + env(safe-area-inset-top));font-size:72px;line-height:1;font-weight:800;letter-spacing:-.04em;pointer-events:none}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding-top:calc(72px + env(safe-area-inset-top))}
+.slide .wrap{height:100%;display:flex;flex-direction:column}
+.slide canvas{display:block;width:100%;height:236px}
+.slide h2{margin-top:6px;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.slide p{margin:6px 0 14px}
+.slide .btn{margin-top:auto}
+#dots{display:flex;justify-content:center;padding:4px 0 8px}
+#dots button{width:26px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center}
+#dots i{width:8px;height:8px;border-radius:4px;background:#17171f40;transition:width .25s}
+#dots [aria-current=true] i{width:20px;background:#17171F}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:8px 20px;border:2px solid #17171F;border-radius:16px;background:#17171F;color:#fff;font-weight:700;margin-top:10px}
 .btn.line{background:none;color:#17171F}
-#add{position:absolute;right:24px;top:calc(26px + env(safe-area-inset-top));z-index:1;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border:0;border-radius:22px;background:#17171f1c;font-size:15px;font-weight:600}
+#add{position:absolute;right:max(24px,calc(50% - 296px));top:calc(26px + env(safe-area-inset-top));z-index:2;display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 13px;border:0;border-radius:22px;background:#17171f0d;color:#17171f99;font-size:14px;font-weight:600}
+#add span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0}
+#add[aria-expanded=true]{color:#17171F;background:#17171f14}
+#add[aria-expanded=true] span{max-width:170px;margin-left:6px;opacity:1}
+@media (max-width:374px){#add{font-size:12.5px;padding:0 11px}}
+@media (prefers-reduced-motion:no-preference){#add,#add span{transition:max-width .28s ease,margin .28s ease,opacity .2s,background .2s,color .2s}}
 #add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 dialog{width:min(400px,calc(100% - 32px));border:0;border-radius:24px;padding:24px;color:#17171F}
 dialog::backdrop{background:#0009}
@@ -62,30 +75,57 @@ footer a{text-decoration:underline}
 </style>
 </head>
 <body>
-<header id="hero"><div class="wrap"><button id="add" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.500 12 3l4.500 4.500M7 11H5v10h14V11h-2"/></svg>Add to home screen</button><h1>HSK</h1><canvas id="pic" aria-hidden="true"></canvas>
-  <section id="now" aria-live="polite"></section>
-</div></header>
+<header id="hero"><button id="add" hidden aria-label="Add to home screen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.500 12 3l4.500 4.500M7 11H5v10h14V11h-2"/></svg><span>Add to home screen</span></button><h1>HSK</h1>
+  <section id="car" aria-roledescription="carousel" aria-label="Chapters to try"></section>
+  <div id="dots"></div></header>
 <main><div id="tabs"><div class="wrap" role="tablist" aria-label="HSK level"></div></div><div id="list" class="wrap"></div></main>
 <dialog id="how" aria-labelledby="hh"><h2 id="hh">Add to home screen</h2><ol></ol><p>The home screen version keeps its own progress, so add it before you get far.</p><button class="btn">Got it</button></dialog>
 <footer class="wrap"><p>Your progress is kept in this browser, on this device only. <a href="../../index.html">All books</a></p></footer>
 <script src="toc.js"></script>
 <script src="scenes.js"></script>
+<script src="props.js"></script>
 <script src="memory.js"></script>
 <script>
 const $=s=>document.querySelector(s), pct=x=>x>=1?100:x>0?Math.max(1,Math.floor(x*100)):0;
 let level=read('hsk-level',3);
 const miss=()=>new Set(missed());
 const current=()=>{ const cs=CHAPTERS.map(c=>({c,p:progress(c.id)})); return cs.find(({p})=>p>0&&p<1)||cs.find(({p})=>!p)||cs[0]; };
-function now(){
-  const x=current(), n=due().length;
-  $('#now').innerHTML=`<h2>${x.c.name}</h2><p>HSK ${x.c.level}, ${x.c.topic}. ${x.p>=1?'You have finished every chapter that is ready.':x.p>0?`${pct(x.p)}% done.`:`${Object.keys(x.c.words).length} words and a short story.`}</p>
-   ${n?`<a class="btn" href="chapter.html?review=1">Review ${n} word${n>1?'s':''} due today</a>`:''}<a class="btn${n?' line':''}" href="chapter.html?c=${x.c.id}">${x.p>=1?'Do it again':x.p>0?'Continue':'Start'}</a>`;
+/* ---------- CAROUSEL: words due today, chapters you started, then the next new chapter from each branch ---------- */
+const SKY=['#FFD23F','#8AD4FF','#FF9FC0','#86E0B0','#C5B4FF','#FFA35C','#7FE0E0'], COVER={}, asked={};
+const HSK={add(d){ Object.assign(SCENES,d.scenes||{}); COVER[d.id]=d.cover||d.feed[0].scene; }};   // a chapter's file brings its own pictures
+const picture=id=>{ if(asked[id]) return; asked[id]=1; const s=document.createElement('script'); s.src=`data/${id}.js`; document.head.append(s); };
+const branch=c=>Object.entries(TOC[c.level].groups).findIndex(([,s])=>s.split('|').some(t=>t.replace(/ \d+$/,'')===c.topic));
+function picks(){
+  const cs=CHAPTERS.map(c=>({c,p:progress(c.id)})), on=cs.filter(x=>x.p>0&&x.p<1).slice(0,3), fresh=cs.filter(x=>!x.p), out=[...on], n=due().length;
+  const first=on.length?null:fresh[0]; if(first) out.push(first);
+  const seen=new Set(out.map(x=>branch(x.c)));
+  while(out.length<8){ const x=fresh.find(x=>!out.includes(x)&&!seen.has(branch(x.c)))||fresh.find(x=>!out.includes(x)); if(!x) break; out.push(x); seen.add(branch(x.c)); if(seen.size>4) seen.clear(); }
+  if(!out.length) out.push(...cs.slice(0,8));
+  return [...(n?[{review:n}]:[]),...out];
 }
+let slides=[], at0=0, since=0, auto=0; const car=$('#car'), calmly=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function now(){
+  slides=picks().map((x,i)=>x.review?{...x,bg:'#FFD23F'}:{...x,bg:SKY[CHAPTERS.indexOf(x.c)%7]});
+  slides.forEach((x,i)=>{ if(i&&x.bg===slides[i-1].bg) x.bg=SKY[(SKY.indexOf(x.bg)+3)%7]; });
+  car.innerHTML=slides.map((x,i)=>{ const c=x.c; return `<article class="slide" style="background:${x.bg}" aria-label="${i+1} of ${slides.length}"><div class="wrap"><canvas aria-hidden="true"></canvas>`+(x.review?
+    `<h2>Daily review</h2><p>${x.review} word${x.review>1?'s are':' is'} due today.</p><a class="btn" draggable="false" href="chapter.html?review=1">Review</a>`:
+    `<h2>${c.name}</h2><p>HSK ${c.level}, ${c.topic}. ${x.p>=1?'Finished.':x.p>0?`${pct(x.p)}% done.`:`${Object.keys(c.words).length} words and a short story.`}</p><a class="btn" draggable="false" href="chapter.html?c=${c.id}">${x.p>=1?'Do it again':x.p>0?'Continue':'Start'}</a>`)+`</div></article>`; }).join('');
+  $('#dots').innerHTML=slides.length<2?'':slides.map((x,i)=>`<button data-i="${i}" aria-label="${x.review?'Daily review':x.c.name}"><i></i></button>`).join('');
+  slides.forEach(x=>x.c&&picture(x.c.id)); car.scrollLeft=0; at0=-1; show(0);
+}
+function show(i){ if(i===at0||!slides[i]) return; at0=i; since=performance.now(); $('#hero').style.background=document.documentElement.style.background=$('meta[name=theme-color]').content=slides[i].bg; [...$('#dots').children].forEach((d,j)=>d.setAttribute('aria-current',j===i)); }
+const slideTo=i=>car.scrollTo({left:i*car.clientWidth,behavior:calmly?'instant':'smooth'});
+car.addEventListener('scroll',()=>show(Math.round(car.scrollLeft/car.clientWidth)),{passive:true});
+$('#dots').onclick=e=>{ const b=e.target.closest('button'); if(b) slideTo(+b.dataset.i); };
+// It moves on by itself until you touch it.
+if(!calmly) auto=setInterval(()=>{ if(!document.hidden&&scrollY<200&&!$('#how').open&&slides.length>1) slideTo((at0+1)%slides.length); },5000);
+const stop=()=>clearInterval(auto); ['pointerdown','wheel','keydown','focusin'].forEach(k=>$('#hero').addEventListener(k,stop,{passive:true}));
+addEventListener('resize',()=>car.scrollTo({left:at0*car.clientWidth,behavior:'instant'}));
 function list(){
   const bad=miss(), L=TOC[level], shut=read('hsk-shut',{});
   $('#tabs .wrap').innerHTML=[1,2,3,4].map(n=>`<button role="tab" aria-selected="${n===level}" aria-label="HSK ${n}" data-l="${n}">${n}</button>`).join('');
   const ready=CHAPTERS.filter(c=>c.level===level).length;
-  $('#list').innerHTML=`<p class="sum">HSK ${level} adds ${L.words.toLocaleString('en')} words. ${ready?'Topics in grey are not built yet.':'No chapters are built for this level yet.'}</p>`+Object.entries(L.groups).map(([name,s])=>{
+  $('#list').innerHTML=`<p class="sum">HSK ${level} adds ${L.words.toLocaleString('en')} words. ${!ready?'No chapters are built for this level yet.':Object.values(L.groups).join('|').split('|').every(t=>CHAPTERS.some(c=>c.level===level&&c.topic===t.replace(/ \d+$/,'')))?'Every topic is ready.':'Topics in grey are not built yet.'}</p>`+Object.entries(L.groups).map(([name,s])=>{
     const ts=s.split('|').map(t=>t.match(/^(.*) (\d+)$/).slice(1)), here=current().c, has=here.level===level&&ts.some(([t])=>t===here.topic), key=level+name, open=key in shut?!shut[key]:has;
     return `<details data-k="${key}" ${open?'open':''}><summary><h2 style="font:inherit">${name}</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${ts.map(([t,n])=>{
       const cs=CHAPTERS.filter(c=>c.level===level&&c.topic===t); if(!cs.length) return `<li class="t"><span>${t}</span><span>${n} word${n==1?'':'s'}</span></li>`;
@@ -95,7 +135,7 @@ function list(){
 $('#tabs').onclick=e=>{ const b=e.target.closest('[data-l]'); if(!b) return; level=+b.dataset.l; write('hsk-level',level); list(); $(`[data-l="${level}"]`).focus({preventScroll:true}); };
 const render=()=>{ now(); list(); }; render();
 addEventListener('pageshow',e=>{ if(e.persisted) render(); }); addEventListener('storage',render);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches; (function f(n){ if(scrollY<500) paint($('#pic'),'cover','#FFD23F',still?1:n/1000); if(!still) requestAnimationFrame(f); })(0);
+(function draw(n){ requestAnimationFrame(draw); if(scrollY>600) return; const W=car.clientWidth; [...car.children].forEach((el,i)=>{ if(Math.abs(i*W-car.scrollLeft)>=W) return; const x=slides[i], sc=x.review?'cover':COVER[x.c.id]; if(sc) paint(el.querySelector('canvas'),sc,x.bg,calmly?2.4:i===at0?Math.max(0,n-since)/1000:0); }); })(0);
 
 /* Home screen and offline: needs https or localhost, see sw.js */
 const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true, apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -104,7 +144,10 @@ const STEPS=apple?['Tap the Share button in your browser.','Choose “Add to Hom
 dlg.querySelector('ol').innerHTML=STEPS.map(x=>`<li>${x}</li>`).join('');
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ask=e; });
 addEventListener('appinstalled',()=>add.hidden=true);
-add.onclick=async()=>{ if(!ask) return dlg.showModal(); const a=ask; ask=null; a.prompt(); if((await a.userChoice).outcome==='accepted') add.hidden=true; };
+/* First tap opens the button, a second tap uses it. It closes again by itself. */
+let foldT; const fold=o=>{ clearTimeout(foldT); add.setAttribute('aria-expanded',o); if(o) foldT=setTimeout(()=>fold(false),6000); };
+addEventListener('click',e=>{ if(!e.target.closest('#add')) fold(false); });
+add.onclick=async()=>{ if(add.getAttribute('aria-expanded')!=='true') return fold(true); fold(false); if(!ask) return dlg.showModal(); const a=ask; ask=null; a.prompt(); if((await a.userChoice).outcome==='accepted') add.hidden=true; };
 dlg.onclick=e=>{ if(e.target===dlg||e.target.closest('.btn')) dlg.close(); };
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&isSecureContext) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

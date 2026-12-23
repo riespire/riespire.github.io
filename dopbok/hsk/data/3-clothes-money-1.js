@@ -1,0 +1,41 @@
+HSK.add({
+ id:'3-clothes-money-1',cover:'chenshan',
+ words:{
+  chenshan:{p:'chènshān',m:'shirt',s:'他 穿着 一 件 白衬衫 。',en:'He is wearing a white shirt.',mk:['白衬衫'],order:1,see:'裙子 短裤 大衣',
+   gap:['他 穿着 白 [衬衫] 去 上班 。','伞 黄色 箱子','He goes to work in a white shirt.']},
+  dayi:{p:'dàyī',m:'overcoat',s:'冬天 要 穿 大衣 。',en:'You need an overcoat in winter.',order:1,see:'短裤 鞋 裙子',
+   gap:['外面 很 冷 ， 穿上 [大衣] 吧 。','短裤 裙子 雨衣','It’s cold outside, put on your coat.']},
+  shangyi:{p:'shàngyī',m:'top, jacket',s:'这 件 上衣 很 好看 。',en:'This top looks nice.',order:1,
+   gap:['这 件 [上衣] 和 裤子 颜色 一样 。','裙子 短裤 鞋','This top is the same colour as the trousers.']},
+  qunzi:{p:'qúnzi',m:'skirt',s:'她 今天 穿 了 一 条 红裙子 。',en:'She’s wearing a red skirt today.',mk:['红裙子'],see:'大衣 鞋 伞',
+   gap:['她 买了 一 条 [裙子] 。','衬衫 大衣 上衣','She bought a skirt.']},
+  duanku:{p:'duǎnkù',m:'shorts',s:'夏天 我 常 穿 短裤 。',en:'I often wear shorts in summer.',order:1,alt:['我 夏天 常 穿 短裤'],see:'裙子 雨衣 鞋',
+   gap:['天气 太 热 了 ， 我 想 穿 [短裤] 。','大衣 雨衣 伞','It’s too hot, I want to wear shorts.']},
+  yuyi:{p:'yǔyī',m:'raincoat',s:'下雨 了 ， 穿上 雨衣 吧 。',en:'It’s raining, put on your raincoat.',see:'短裤 鞋 裙子',
+   gap:['下雨 的时候 骑 车 要 穿 [雨衣] 。','裙子 短裤 伞','Wear a raincoat when you cycle in the rain.']},
+  xie:{p:'xié',m:'shoes',s:'这 双 鞋 有点儿 小 。',en:'These shoes are a bit small.',order:1,see:'伞 裙子 短裤',
+   gap:['进门 以前 ， 请 脱 [鞋] 。','伞 箱子 卡','Please take off your shoes before you come in.']},
+  san:{p:'sǎn',m:'umbrella',s:'外面 下雨 了 ， 带 伞 吧 。',en:'It’s raining outside, take an umbrella.',see:'鞋 裙子 衬衫',
+   gap:['下雨 了 ， 我 没 带 [伞] 。','裙子 短裤 鞋','It’s raining and I didn’t bring an umbrella.']},
+  huangse:{p:'huángsè',m:'yellow',s:'我 喜欢 黄色 的 花 。',en:'I like yellow flowers.',order:1,
+   gap:['香蕉 是 [黄色] 的 。','蓝色 伞 短','Bananas are yellow.']},
+  lan:{p:'lán',m:'blue',s:'今天 的 天 很 蓝 。',en:'The sky is very blue today.',
+   gap:['今天 天气 很 好 ， 天 很 [蓝] 。','短 旧 合适','The weather is lovely today, the sky is so blue.']}
+ },
+ match:'chenshan dayi qunzi xie san',
+ story:{title:'买衣服',en1:'Shopping for clothes',s:'星期六 ， 姐姐 带 我 去 买 衣服 。 她 试 了 一 条 蓝裙子 和 一 件 黄色 的 上衣 。 我 买了 一 件 白衬衫 和 一 条 短裤 。 出来 的时候 ， 外面 下雨 了 。 我们 没 带 伞 ， 也 没 穿 雨衣 ， 鞋 都 湿了 。 姐姐 说 ： 太 冷 了 ， 我 应该 买 一 件 大衣 ！',
+  en:'On Saturday my sister took me shopping for clothes. She tried on a blue skirt and a yellow top. I bought a white shirt and a pair of shorts. When we came out it was raining. We had no umbrella and no raincoats, and our shoes were soaked. My sister said: it’s so cold, I should have bought a coat!'},
+ ask:{q:'他们 的 鞋 为什么 湿了 ？',a:'下雨 了',o:["洗 鞋 了", "下雪 了"],en:'Why were their shoes wet? It rained.'},
+ scenes:{
+  chenshan(t){ line([[-60,-262],[60,-262]],7,INK); arc(0,-262,14,-.4,3.5,5,INK); at(0,-20,wave(t,3,3),1.4,()=>D.shirt(0,0,1,WHITE,'shirt')); },
+  dayi(t){ at(-34,-10,wave(t,3,2),1.28,()=>D.shirt(0,0,1,'#A8602A','coat')); for(let i=0;i<20;i++){ const p=(t*(.12+hash(i)*.08)+hash(i+7))%1; dot((hash(i+2)*2-1)*175,-290+p*290,4,WHITE); } box(74,-196,22,150,11,WHITE); dot(85,-40,20,BLUE); box(80,-90,10,50,5,BLUE); },
+  shangyi(t){ kid(t,0,{s:1.16,shirt:BLUE,pants:'#7C5BA8',a:36,ba:-100,b:36,bb:-100}); [-1,1].forEach(d=>D.arrow(d*120,-126,d*62,-126,8,RED)); },
+  qunzi(t){ at(0,-22,0,1.5,()=>D.skirt(0,0,1,RED,wave(t,1.8,7))); },
+  duanku(t){ D.sun(116,-240,22,t); at(-10,-28,wave(t,2.6,3),1.7,()=>D.shorts(0,0)); },
+  yuyi(t){ D.cloud(-90,-256,1.1,GREY); D.cloud(80,-262,1.2,GREY); D.rain(t,-170,170,-240,-6,34); kid(t,0,{s:1.06,shirt:YEL,pants:RED,a:62,ba:20,b:62,bb:20,face:{eyes:'happy'}}); at(0,0,0,1.06,()=>{ const y=kid.top; fill(`M-46 ${y+44}Q-54 ${y-20} 0 ${y-16}Q54 ${y-20} 46 ${y+44}L38 ${y+34}Q34 ${y+4} 0 ${y+4}Q-34 ${y+4}-38 ${y+34}z`,YEL); line([[0,-122],[0,-66]],3,'#C99700'); [-108,-86].forEach(q=>dot(7,q,4,'#C99700')); }); },
+  xie(t){ D.shoe(-62,-20,1.45,BLUE); D.shoe(80,-20-Math.abs(wave(t,1.6,16)),1.45,BLUE); [0,1,2].forEach(i=>D.spark(-120+i*110,-170+i%2*30,t,i*1.5)); },
+  san(t){ D.cloud(70,-268,1.1,GREY); D.rain(t,-160,160,-250,-6,30); at(0,-6,wave(t,2.6,4),1.9,()=>D.umbrella(0,0)); },
+  huangse(t){ [[-108,1.5],[108,1.5],[0,2]].forEach(([x,s],i)=>D.flower(x,-2,s,YEL,t+i)); D.banana(-60,-190+wave(t,2,4),.8,-10); dot(66,-212+wave(t,2.2,4),30,YEL); },
+  lan(t){ box(-180,-290,360,276,16,'#2F86F6'); D.sun(-96,-222,24,t); [0,1,2].forEach(i=>D.cloud(((t*14+i*130)%440)-200,-130-i*48,.66)); D.hill(0,220,26,GREEN); }
+ }
+});
