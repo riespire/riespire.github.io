@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFD23F">
+<title>HSK</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HSK">
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#FFD23F}
+body{margin:0;background:#fff;color:#17171F;font-family:"Bricolage","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:18px;line-height:1.35}
+h1,h2,h3,p,ul{margin:0;padding:0}li{list-style:none}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2F5BEA;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+#hero{background:#FFD23F;padding-bottom:28px}
+#hero .wrap{position:relative}
+#hero h1{padding-top:calc(20px + env(safe-area-inset-top));font-size:72px;line-height:1;font-weight:800;letter-spacing:-.04em}
+#pic{display:block;width:100%;height:230px;margin-top:-22px}
+#now h2{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.025em}
+#now p{margin:6px 0 16px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:8px 20px;border:2px solid #17171F;border-radius:16px;background:#17171F;color:#fff;font-weight:700;margin-top:10px}
+.btn.line{background:none;color:#17171F}
+#add{position:absolute;right:24px;top:calc(26px + env(safe-area-inset-top));z-index:1;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border:0;border-radius:22px;background:#17171f1c;font-size:15px;font-weight:600}
+#add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+dialog{width:min(400px,calc(100% - 32px));border:0;border-radius:24px;padding:24px;color:#17171F}
+dialog::backdrop{background:#0009}
+dialog h2{font-size:25px;font-weight:800;letter-spacing:-.02em}
+dialog ol{margin:12px 0 0;padding-left:24px}dialog li{list-style:decimal;padding:4px 0}
+dialog p{margin-top:12px;font-size:16px;color:#55566A}
+#tabs{position:sticky;top:0;z-index:2;background:#fff;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:10px}
+#tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tabs button{min-height:56px;border:2px solid #17171F;border-radius:16px;background:#fff;font-size:26px;font-weight:800}
+#tabs button[aria-selected=true]{background:#17171F;color:#fff}
+.sum{padding:10px 0 14px;color:#55566A}
+details{border-top:2px solid #17171F}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:62px;cursor:pointer;list-style:none;font-size:23px;font-weight:800;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+details[open] summary svg{transform:rotate(180deg)}
+details ul{padding-bottom:14px}
+.t{display:flex;justify-content:space-between;gap:16px;padding:9px 0;color:#6A6B80}
+.t span+span{white-space:nowrap}
+.live{margin:6px 0 12px;padding:18px;border-radius:20px;background:#86E0B0}
+.live h3{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.ch{margin-top:16px}
+.ch>a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:20px}
+.pb{height:8px;border-radius:4px;background:#17171f26;overflow:hidden}.pb i{display:block;height:100%;background:#17171F}
+.ws{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ws a{min-height:44px;padding:0 13px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:21px;font-weight:600}
+.ws a.miss{box-shadow:inset 0 0 0 3px #D9363B}
+footer.wrap{padding-top:24px;padding-bottom:calc(40px + env(safe-area-inset-bottom));font-size:16px;color:#55566A}
+footer a{text-decoration:underline}
+</style>
+</head>
+<body>
+<header id="hero"><div class="wrap"><button id="add" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.500 12 3l4.500 4.500M7 11H5v10h14V11h-2"/></svg>Add to home screen</button><h1>HSK</h1><canvas id="pic" aria-hidden="true"></canvas>
+  <section id="now" aria-live="polite"></section>
+</div></header>
+<main><div id="tabs"><div class="wrap" role="tablist" aria-label="HSK level"></div></div><div id="list" class="wrap"></div></main>
+<dialog id="how" aria-labelledby="hh"><h2 id="hh">Add to home screen</h2><ol></ol><p>The home screen version keeps its own progress, so add it before you get far.</p><button class="btn">Got it</button></dialog>
+<footer class="wrap"><p>Your progress is kept in this browser, on this device only. <a href="../../index.html">All books</a></p></footer>
+<script src="toc.js"></script>
+<script src="scenes.js"></script>
+<script src="memory.js"></script>
+<script>
+const $=s=>document.querySelector(s), pct=x=>x>=1?100:x>0?Math.max(1,Math.floor(x*100)):0;
+let level=read('hsk-level',3);
+const miss=()=>new Set(missed());
+const current=()=>{ const cs=CHAPTERS.map(c=>({c,p:progress(c.id)})); return cs.find(({p})=>p>0&&p<1)||cs.find(({p})=>!p)||cs[0]; };
+function now(){
+  const x=current(), n=due().length;
+  $('#now').innerHTML=`<h2>${x.c.name}</h2><p>HSK ${x.c.level}, ${x.c.topic}. ${x.p>=1?'You have finished every chapter that is ready.':x.p>0?`${pct(x.p)}% done.`:`${Object.keys(x.c.words).length} words and a short story.`}</p>
+   ${n?`<a class="btn" href="chapter.html?review=1">Review ${n} word${n>1?'s':''} due today</a>`:''}<a class="btn${n?' line':''}" href="chapter.html?c=${x.c.id}">${x.p>=1?'Do it again':x.p>0?'Continue':'Start'}</a>`;
+}
+function list(){
+  const bad=miss(), L=TOC[level], shut=read('hsk-shut',{});
+  $('#tabs .wrap').innerHTML=[1,2,3,4].map(n=>`<button role="tab" aria-selected="${n===level}" aria-label="HSK ${n}" data-l="${n}">${n}</button>`).join('');
+  const ready=CHAPTERS.filter(c=>c.level===level).length;
+  $('#list').innerHTML=`<p class="sum">HSK ${level} adds ${L.words.toLocaleString('en')} words. ${ready?'Topics in grey are not built yet.':'No chapters are built for this level yet.'}</p>`+Object.entries(L.groups).map(([name,s])=>{
+    const ts=s.split('|').map(t=>t.match(/^(.*) (\d+)$/).slice(1)), here=current().c, has=here.level===level&&ts.some(([t])=>t===here.topic), key=level+name, open=key in shut?!shut[key]:has;
+    return `<details data-k="${key}" ${open?'open':''}><summary><h2 style="font:inherit">${name}</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${ts.map(([t,n])=>{
+      const cs=CHAPTERS.filter(c=>c.level===level&&c.topic===t); if(!cs.length) return `<li class="t"><span>${t}</span><span>${n} word${n==1?'':'s'}</span></li>`;
+      return `<li class="live"><h3>${t}</h3>${cs.map(c=>{ const p=pct(progress(c.id)); return `<div class="ch"><a href="chapter.html?c=${c.id}"><span>${c.name}</span><span>${p}%</span></a><div class="pb" role="progressbar" aria-label="${c.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><div class="ws" lang="zh-CN">${Object.entries(c.words).map(([k,h])=>`<a href="chapter.html?c=${c.id}&w=${k}"${bad.has(c.id+'/'+k)?' class="miss" title="Missed last time"':''}>${h}</a>`).join('')}</div></div>`; }).join('')}</li>`; }).join('')}</ul></details>`; }).join('');
+  document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{ const s=read('hsk-shut',{}); s[d.dataset.k]=!d.open; write('hsk-shut',s); });
+}
+$('#tabs').onclick=e=>{ const b=e.target.closest('[data-l]'); if(!b) return; level=+b.dataset.l; write('hsk-level',level); list(); $(`[data-l="${level}"]`).focus({preventScroll:true}); };
+const render=()=>{ now(); list(); }; render();
+addEventListener('pageshow',e=>{ if(e.persisted) render(); }); addEventListener('storage',render);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches; (function f(n){ if(scrollY<500) paint($('#pic'),'cover','#FFD23F',still?1:n/1000); if(!still) requestAnimationFrame(f); })(0);
+
+/* Home screen and offline: needs https or localhost, see sw.js */
+const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true, apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const android=/Android/.test(navigator.userAgent), dlg=$('#how'), add=$('#add'); let ask=null; add.hidden=installed;
+const STEPS=apple?['Tap the Share button in your browser.','Choose “Add to Home Screen”.','Tap Add.']:android?['Open the browser menu (⋮).','Choose “Add to Home screen” or “Install app”.','Confirm.']:['Open this page on your phone.','On iPhone, tap Share. On Android, open the menu (⋮).','Choose “Add to Home Screen”.'];
+dlg.querySelector('ol').innerHTML=STEPS.map(x=>`<li>${x}</li>`).join('');
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ask=e; });
+addEventListener('appinstalled',()=>add.hidden=true);
+add.onclick=async()=>{ if(!ask) return dlg.showModal(); const a=ask; ask=null; a.prompt(); if((await a.userChoice).outcome==='accepted') add.hidden=true; };
+dlg.onclick=e=>{ if(e.target===dlg||e.target.closest('.btn')) dlg.close(); };
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&isSecureContext) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
