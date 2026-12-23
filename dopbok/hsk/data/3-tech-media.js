@@ -1,0 +1,41 @@
+HSK.add({
+ id:'3-tech-media',cover:'erji',
+ words:{
+  kaiji:{p:'kāijī / guānjī',m:'to turn on / turn off a device',s:'上课 的时候 请 关机 。',en:'Please turn off your phone during class.',order:1,alt:['请 上课 的时候 关机'],
+   gap:['飞机 要 起飞 了 ， 请 [关机] 。','开机 收到 新闻','The plane is about to take off. Please turn off your phone.']},
+  haoma:{p:'hàomǎ',m:'number (phone, room…)',s:'你 的 手机 号码 是 多少 ？',en:'What’s your phone number?',see:'耳机 报纸 邮件',order:1,
+   gap:['请 写 一下 你 的 手机 [号码] 。','报纸 新闻 耳机','Please write down your phone number.']},
+  erji:{p:'ěrjī',m:'headphones',s:'我 用 耳机 听 音乐 。',en:'I listen to music with headphones.',see:'号码 报纸 邮件',order:1,
+   gap:['车上 人 很多 ， 听 音乐 请 用 [耳机] 。','报纸 网站 号码','There are many people on the bus. Please use headphones to listen to music.']},
+  xinwen:{p:'xīnwén',m:'news',s:'爸爸 每天 晚上 看 新闻 。',en:'Dad watches the news every evening.',see:'耳机 号码 信',order:1,alt:['每天 晚上 爸爸 看 新闻'],
+   gap:['我 在 电视 上 看 [新闻] ， 知道 了 很多 事 。','耳机 号码 邮箱','I watch the news on TV and learn a lot.']},
+  baozhi:{p:'bàozhǐ',m:'newspaper',s:'现在 看 报纸 的 人 不 多 了 。',en:'Not many people read newspapers now.',see:'耳机 号码 网站',order:1,
+   gap:['爷爷 每天 早上 买 一 份 [报纸] 。','网站 号码 新闻','Grandpa buys a newspaper every morning.']},
+  dianzishu:{p:'diànzǐshū',m:'e-book',s:'我 喜欢 在 手机 上 看 电子书 。',en:'I like reading e-books on my phone.',see:'报纸 耳机 号码',order:1,
+   gap:['手机 里 有 一百 本 [电子书] ， 不用 带 很 重 的 书 。','报纸 耳机 网站','There are a hundred e-books on my phone, so I don’t have to carry heavy books.']},
+  wangzhan:{p:'wǎngzhàn',m:'website',s:'这个 网站 很 有用 。',en:'This website is very useful.',see:'报纸 耳机 信',order:1,
+   gap:['我 在 这个 [网站] 上 买 东西 。','耳机 号码 报纸','I shop on this website.']},
+  youjian:{p:'yóujiàn / yóuxiāng',m:'email / mailbox',s:'你 收到 我 的 邮件 了 吗 ？',en:'Did you get my email?',see:'报纸 耳机 新闻',order:1,
+   gap:['我 给 你 发了 一 个 [邮件] ， 请 看 一下 。','报纸 耳机 关机','I sent you an email. Please take a look.']},
+  shoudao:{p:'shōudào',m:'to receive',mk:['收到了'],s:'我 收到了 你 的 礼物 。',en:'I received your present.',see:'关机 新闻 号码',order:1,
+   gap:['我 昨天 给 你 写了 一 封 信 ， 你 [收到] 了 吗 ？','关机 相信 开机','I wrote you a letter yesterday. Did you get it?']},
+  xin:{p:'xìn',m:'letter; to believe',mk:['相信'],s:'我 相信 你 。',en:'I believe you.',see:'耳机 号码 网站',order:1,
+   gap:['我 给 朋友 写了 一 封 [信] 。','报纸 耳机 网站','I wrote a letter to a friend.']}
+ },
+ match:'haoma erji xinwen baozhi wangzhan',
+ story:{title:'爷爷的手机',en1:'Grandpa’s phone',s:'爷爷 以前 只 看 报纸 ， 不 用 手机 。 上个月 我 给 他 买了 一 个 手机 ， 告诉 他 怎么 开机 、 怎么 关机 。 现在 ， 他 每天 戴 着 耳机 听 新闻 ， 在 手机 上 看 电子书 ， 还 会 上 网站 买 东西 ！ 昨天 我 收到了 他 的 邮件 ： 你 相信 吗 ？ 这 是 我 写 的 第一 个 邮件 ！ 你 的 手机 号码 是 多少 ？ 我 忘了 。',
+  en:'Grandpa used to read only newspapers and didn’t use a phone. Last month I bought him one and told him how to turn it on and off. Now he listens to the news with headphones every day, reads e-books on his phone and can even shop on websites! Yesterday I received an email from him: can you believe it? This is the first email I’ve ever written! What’s your phone number? I forgot.'},
+ ask:{q:'谁 写了 邮件 ？',a:'爷爷',o:['我','爸爸'],en:'Who wrote the email? Grandpa.'},
+ scenes:{
+  kaiji(t){ const c=cyc(t,4), on=c<2; at(-34,-2,0,2.0,()=>{ D.phone(0,0,1,()=>{ if(on){ arc(0,-70,17,-1.05,4.2,6,GREEN); line([[0,-94],[0,-72]],6,GREEN); [-14,0,14].forEach(x=>box(x-5,-32,10,10,3,BLUE)); } },0,on?WHITE:'#2A2B3A'); box(34,-96,5,22,2,GREY); }); const p=bell2(c%2,.0); line([[lerp(126,54,p),-168],[lerp(280,208,p),-126]],20,SKIN); function bell2(x){ return x<.25?1-x/.25*.6:x>1.75?(x-1.75)/.25:.4; } },
+  haoma(t){ const n='138 0246 5790', k=Math.floor(cyc(t,5)/.28); at(-70,-2,0,1.95,()=>D.phone(0,0,1,()=>{ for(let i=0;i<9;i++){ const on='1380246579'.indexOf(String(i+1))>=0&&k%9===i; dot(-16+(i%3)*16,-88+Math.floor(i/3)*20,8,on?RED:PALE); txt(String(i+1),-16+(i%3)*16,-84+Math.floor(i/3)*20,11,on?WHITE:INK); } dot(0,-26,8,GREEN); })); box(8,-206,166,54,14,WHITE); txt(n.slice(0,k+1),91,-171,22); kid(t,112,{s:.62,shirt:RED,b:110,bb:70,face:{open:.3}}); },
+  erji(t){ at(0,-132,wave(t,.9,5),2.3,()=>{ head(t,{eyes:'happy',mouth:'smile',ear:.6}); D.phones(0,2,1.02); }); [[-138,-206,0,RED],[136,-190,.4,BLUE],[-126,-86,.7,BLUE],[132,-80,.2,RED]].forEach(([x,y,q,c])=>{ const p=(t*.55+q)%1; fade(Math.sin(p*Math.PI),()=>D.note(x+wave(t,1.2,5,q),y-p*36,1.25,c)); }); },
+  xinwen(t){ box(-164,-262,328,214,12,INK); box(-152,-250,304,190,4,BLUE); at(-62,-60,0,1,()=>{ g.save(); g.beginPath(); g.rect(-90,-190,300,190); g.clip(); D.mum(t,0,{s:.98,y:62,shirt:RED,face:{open:.2+.25*Math.max(0,Math.sin(t*9)),long:.38}}); g.restore(); }); box(18,-228,116,84,4,'#8AD4FF'); D.cloud(66,-186,.66); D.rain(t,40,104,-176,-154,6); box(-152,-98,304,38,0,WHITE); box(-152,-98,60,38,0,RED); dot(-122,-79,8,WHITE); g.save(); g.beginPath(); g.rect(-90,-98,242,38); g.clip(); for(let i=0;i<5;i++) line([[-80+((i*86-t*46)%430+430)%430-90,-79],[-30+((i*86-t*46)%430+430)%430-90,-79]],8,GREY); g.restore(); box(-50,-48,100,12,2,INK); box(-12,-48,24,44,0,INK); box(-60,-10,120,10,3,INK); },
+  baozhi(t){ D.old(t,0,{s:1.14,a:72,ba:10,b:72,bb:10,shirt:GREEN}); const r=wave(t,3,1.5); at(0,-34,r,1,()=>{ fill('M0-118L-104-126V-6L0 2z',WHITE); fill('M0-118L104-126V-6L0 2z','#F1F3FF'); box(-92,-112,80,15,1,INK); box(-92,-88,38,40,1,GREY); [0,1,2].forEach(i=>line([[-46,-84+i*14],[-14,-83+i*14]],4,GREY)); [0,1].forEach(i=>line([[-92,-36+i*13],[-14,-34+i*13]],4,GREY)); [0,1,2,3,4,5,6].forEach(i=>line([[14,-102+i*15],[90,-106+i*15]],4,GREY)); }); [-1,1].forEach(d=>dot(d*100,-92+d*r*1.6,8.5,SKIN)); },
+  dianzishu(t){ at(0,-2,0,2.15,()=>D.phone(0,0,1,()=>{ const p=clamp(cyc(t,3.2)/.6); g.save(); g.beginPath(); g.rect(-28,-118,56,104); g.clip(); [0,1].forEach(k=>{ const dx=(k-p)*56; if(k) box(-20+dx,-112,40,30,2,RED); for(let i=0;i<(k?5:8);i++) line([[-20+dx,(k?-72:-108)+i*11],[20-(i%3)*7+dx,(k?-72:-108)+i*11]],3.6,GREY); }); g.restore(); })); [[-128,-6,-8,RED],[128,-6,7,BLUE]].forEach(([x,y,r,c],i)=>fade(.95,()=>at(x,y+wave(t,2.4,4,i*.5)-20,r,.95,()=>D.book(0,0,1,c)))); [-76,76].forEach(x=>D.arrow(x+(x<0?-14:14),-168,x,-168,6)); },
+  wangzhan(t){ box(-160,-250,320,222,12,INK); box(-152,-242,304,206,6,WHITE); box(-152,-242,304,34,6,PALE); [RED,YEL,GREEN].forEach((c,i)=>dot(-136+i*17,-225,5.5,c)); box(-80,-234,218,18,9,WHITE); txt('www.',-52,-219,14); [0,1,2].forEach(i=>{ const x=-96+i*96; box(x-38,-196,76,84,6,['#FFE7C2','#8AD4FF','#FF9FC0'][i]); [()=>D.apple(x,-134,1.1),()=>D.book(x,-128,.62,RED),()=>D.cup(x-4,-132,.9)][i](); line([[x-30,-98],[x+24,-98]],6,GREY); box(x-30,-84,42,16,5,BLUE); }); line([[-126,-52],[126,-52]],5,GREY); const c=cyc(t,4.5), k=Math.floor(c/1.5), u=soft((c%1.5)/.6), px=lerp(-96+((k+2)%3)*96,-96+k*96,u), dn=c%1.5>.8&&c%1.5<1?.86:1; at(px,-76,0,1.3*dn,()=>{ fill('M0 0V32L8 25L14 38L20 35L14 23L25 22z',INK); }); },
+  youjian(t){ D.laptop(0,-6,1.42,()=>{}); const p=cyc(t,3)/1.6, u=soft(p); at(lerp(0,118,u),lerp(-70,-236,u),lerp(0,14,u),lerp(1.15,.7,u),()=>D.env(0,20,1,0,'#FFE7C2')); at(-6,-62,0,.9,()=>{ if(p>1.05) D.env(0,20,1.1,0,PALE); }); dot(100,-138,17,RED); txt('1',100,-130,24,WHITE); },
+  shoudao(t){ const c=cyc(t,5), u=soft(c/1.3), op=soft((c-2)/.5); kid(t,-54,{shirt:BLUE,a:80,ba:12,b:c>2?140:20,face:{open:c>2?.6:.1,eyes:c>2?'happy':undefined,look:4}}); const x=lerp(190,56,u), y=-66+Math.sin(u*Math.PI)*-40; box(x-38,y-52,76,62,4,RED); box(x-7,y-52,14,62,0,YEL); at(x,y-52-op*46,op*18,1,()=>{ box(-44,-18,88,20,4,RED); box(-7,-18,14,20,0,YEL); [-1,1].forEach(d=>{ g.strokeStyle=YEL; g.lineWidth=7; g.beginPath(); g.ellipse(d*14,-26,13,8,d*.5,0,TAU); g.stroke(); }); }); if(op>.5) for(let i=0;i<7;i++){ const p=((c-2.4)*.6+hash(i))%1; fade(1-p,()=>D.star(x+(hash(i+3)-.5)*90,y-60-p*110,8,WHITE,i)); } },
+  xin(t){ const u=.5-.5*Math.cos(cyc(t,5)/5*TAU); D.sheet(0,lerp(-70,-122,u),176,150,0,4); at(0,-10,0,2.25,()=>{ fill('M-48-58L0-22L48-58V0H-48z',WHITE); line([[-48,-58],[0,-22],[48,-58]],3,GREY); line([[-48,0],[-12,-31]],3,GREY); line([[48,0],[12,-31]],3,GREY); }); heart(0,-44,.95,RED); }
+ }
+});

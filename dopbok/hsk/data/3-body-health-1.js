@@ -1,0 +1,53 @@
+/* Sentences: one space between words, [brackets] mark the answer in a gap.
+   o = wrong options. The first option list never includes a word that would also fit. */
+HSK.add({
+ id:'3-body-health-1',
+ words:{
+  ai:{p:'ǎi',m:'short (height)',bg:'#FFD23F',s:'弟弟 比 我 矮 。',en:'My younger brother is shorter than me.'},
+  pang:{p:'pàng / shòu',m:'fat / thin',bg:'#FF9FC0',s:'他 以前 很 胖 ， 现在 瘦了 。',en:'He used to be fat; now he’s thinner.'},
+  shengao:{p:'shēngāo',m:'height',bg:'#8AD4FF',s:'你 的 身高 是 多少 ？',en:'How tall are you?'},
+  erduo:{p:'ěrduo',m:'ear',bg:'#86E0B0',s:'我 的 耳朵 有点儿 疼 。',en:'My ear hurts a bit.'},
+  lian:{p:'liǎn',m:'face',bg:'#C5B4FF',s:'她 的 脸 红了 。',en:'Her face turned red.'},
+  zui:{p:'zuǐ',m:'mouth',bg:'#FFA35C',s:'吃饭 的时候 不要 张 嘴 说话 。',en:'Don’t talk with your mouth open while eating.'},
+  ya:{mk:['刷了牙'],p:'yá',m:'tooth',bg:'#7FE0E0',s:'每天 要 刷 两次 牙 。',en:'Brush your teeth twice a day.'},
+  toufa:{p:'tóufa',m:'hair',bg:'#FF9FC0',s:'她 的 头发 很 长 。',en:'Her hair is very long.'},
+  jiao:{p:'jiǎo',m:'foot',bg:'#FFD23F',s:'我 的 脚 走 累 了 。',en:'My feet are tired from walking.'},
+  tui:{p:'tuǐ',m:'leg',bg:'#8AD4FF',s:'他 的 腿 很 长 。',en:'He has long legs.'}
+ },
+ feed:[
+  {k:'cover',scene:'cover',bg:'#FFD23F'},
+  {k:'meet',w:'ai'},
+  {k:'meet',w:'pang'},
+  {k:'see',w:'ai',a:'矮',o:['胖','瘦','长']},
+  {k:'meet',w:'shengao'},
+  {k:'listen',w:'pang',a:'fat / thin',o:['tall / short','red / white','long / short']},
+  {k:'right',w:'ai',a:'弟弟 比 我 矮 。',x:'弟弟 比 我 很 矮 。',en:'My younger brother is shorter than me.',why:'After 比, the adjective stands alone. No 很.'},
+  {k:'meet',w:'erduo'},
+  {k:'gap',w:'shengao',s:'你 的 [身高] 是 多少 ？',o:['耳朵','脸','头发'],en:'How tall are you?',clip:1},
+  {k:'meet',w:'lian'},
+  {k:'listen',w:'erduo',a:'ear',o:['mouth','hair','foot']},
+  {k:'gap',w:'pang',s:'他 每天 都 吃 很多 ， 也 不 运动 ， 越来越 [胖] 了 。',o:['瘦','矮','红'],en:'He eats a lot every day and doesn’t exercise. He’s getting fatter and fatter.'},
+  {k:'meet',w:'zui'},
+  {k:'see',w:'lian',a:'脸',o:['嘴','耳朵','脚']},
+  {k:'order',w:'erduo'},
+  {k:'meet',w:'ya'},
+  {k:'listen',w:'zui',a:'嘴',o:['脸','牙','腿']},
+  {k:'gap',w:'lian',s:'起床 以后 先 洗 [脸] ， 再 吃 早饭 。',o:['嘴','腿','耳朵'],en:'After getting up, wash your face first, then eat breakfast.'},
+  {k:'meet',w:'toufa'},
+  {k:'gap',w:'ya',s:'糖 吃多了 ， [牙] 会 疼 。',o:['头发','脚','腿'],en:'If you eat too many sweets, your teeth will hurt.'},
+  {k:'gap',w:'zui',s:'医生 说 ： 张开 [嘴] ， 我 看看 你 的 牙 。',o:['耳朵','脸','头发'],en:'The doctor says: open your mouth, let me look at your teeth.'},
+  {k:'meet',w:'jiao'},
+  {k:'order',w:'toufa'},
+  {k:'meet',w:'tui'},
+  {k:'listen',w:'jiao',a:'脚',o:['腿','脸','嘴']},
+  {k:'right',w:'jiao',a:'我 的 脚 走 累 了 。',x:'我 的 脚 累 走 了 。',en:'My feet are tired from walking.',why:'Action first, result second: 走 (walk), then 累 (tired).'},
+  {k:'gap',w:'tui',s:'他 [腿] 很 长 ， 跑 得 很 快 。',o:['耳朵','嘴','牙'],en:'His legs are long, and he runs fast.'},
+  {k:'match',w:['erduo','zui','ya','toufa','jiao']},
+  {k:'gap',w:'toufa',s:'洗完 头 ， [头发] 还 没 干 。',o:['牙','嘴','身高'],en:'I’ve washed my hair, but it isn’t dry yet.'},
+  {k:'see',w:'tui',a:'腿',o:['脚','头发','牙']},
+  {k:'story',title:'我 的 弟弟',en1:'My little brother',s:'我 有 一个 弟弟 。 他 今年 十岁 ， 身高 一米三 ， 比 我 矮 。 他 以前 有点儿 胖 ， 现在 瘦了 。 他 头发 很 短 ， 耳朵 很 大 ， 腿 很 长 。 今天 他 在 学校 跑步 ， 脚 很 累 ， 脸 也 红了 。 晚上 ， 他 刷了牙 就 睡觉 了 。 睡觉 的时候 ， 他 的 嘴 还 在 笑 ！',
+   en:'I have a younger brother. He is ten this year, 1.30 m tall, shorter than me. He used to be a bit fat; now he’s thinner. His hair is short, his ears are big and his legs are long. Today he ran at school: his feet were tired and his face turned red too. In the evening he brushed his teeth and went straight to sleep. While he sleeps, his mouth is still smiling!'},
+  {k:'ask',q:'弟弟 的 脸 为什么 红了 ？',a:'他 跑步 了',o:['他 生气 了','他 发烧 了'],en:'Why did the little brother’s face turn red? Because he went running.'},
+  {k:'end',scene:'cover',bg:'#86E0B0'}
+ ]
+});

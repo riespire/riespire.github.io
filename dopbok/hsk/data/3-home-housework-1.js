@@ -1,0 +1,42 @@
+HSK.add({
+ id:'3-home-housework-1',cover:'fangzi',
+ words:{
+  fangzi:{p:'fángzi',m:'house',s:'他们 买了 新 房子 。',en:'They bought a new house.',see:'电梯 沙发 楼梯',order:1,
+   gap:['这个 [房子] 很 大 ， 有 五 个 房间 。','沙发 楼梯 电梯','This house is big. It has five rooms.']},
+  xiaoqu:{p:'xiǎoqū',m:'residential compound, neighbourhood',s:'我们 小区 很 安静 。',en:'Our neighbourhood is very quiet.',see:'沙发 楼梯 卫生间',order:1,
+   gap:['我们 [小区] 里 有 一 个 小 公园 。','沙发 电梯 楼梯','There’s a small park in our compound.']},
+  anjing:{p:'ānjìng',m:'quiet',s:'图书馆 里 很 安静 。',en:'It’s very quiet in the library.',see:'搬家 沙发 电梯',order:1,
+   gap:['孩子 睡觉 了 ， 请 [安静] 一点儿 。','干净 搬家 大声','The child is asleep. Please be a bit quieter.']},
+  louti:{p:'lóutī',m:'stairs',s:'下 楼梯 的时候 要 小心 。',en:'Be careful going down the stairs.',see:'电梯 沙发 卫生间',order:1,
+   gap:['我 住 在 二 层 ， 每天 走 [楼梯] 。','沙发 小区 屋子','I live on the second floor and take the stairs every day.']},
+  dianti:{p:'diàntī',m:'lift, elevator',s:'电梯 坏了 ， 我们 走 楼梯 吧 。',en:'The lift is broken, let’s take the stairs.',see:'楼梯 沙发 小区',
+   gap:['我 家 在 二十 层 ， 要 坐 [电梯] 。','楼梯 小区 房子','My home is on the 20th floor, so I have to take the lift.'],
+   right:['我们 坐 电梯 上去 吧 。','我们 走 电梯 上去 吧 。','Let’s take the lift up.','You 坐 (sit, ride) a lift, but you 走 (walk) the stairs.']},
+  wuzi:{p:'wūzi',m:'room',s:'这 间 屋子 很 干净 。',en:'This room is very clean.',order:1,
+   gap:['[屋子] 里 太 热 了 ， 我们 出去 吧 。','楼梯 沙发 冰箱','It’s too hot in the room. Let’s go outside.']},
+  weishengjian:{p:'wèishēngjiān',m:'bathroom, toilet',s:'请问 ， 卫生间 在 哪儿 ？',en:'Excuse me, where is the toilet?',see:'小区 电梯 沙发',
+   gap:['我 想 洗手 ， [卫生间] 在 哪儿 ？','电梯 沙发 小区','I want to wash my hands. Where is the bathroom?']},
+  shafa:{p:'shāfā',m:'sofa',s:'爸爸 在 沙发 上 看 电视 。',en:'Dad is watching TV on the sofa.',see:'楼梯 电梯 卫生间',order:1,
+   gap:['他 太 累 了 ， 坐 在 [沙发] 上 睡觉 了 。','电梯 冰箱 小区','He was so tired that he fell asleep sitting on the sofa.']},
+  shi:{p:'shì',m:'room (inside longer words)',mk:['办公室'],s:'他 在 办公室 工作 。',en:'He works in the office.',order:1,
+   gap:['学生们 在 教 [室] 里 上课 。','子 梯 区','The students are having class in the classroom (教室).']},
+  banjia:{p:'bān / bānjiā',m:'to move (things) / to move house',is:'搬家',s:'我们 下个月 搬家 。',en:'We’re moving house next month.',see:'安静 楼梯 沙发',order:1,alt:['下个月 我们 搬家'],
+   gap:['他们 买了 新 房子 ， 下个星期 [搬家] 。','安静 起床 上课','They bought a new house. They’re moving next week.']}
+ },
+ match:'fangzi anjing louti dianti shafa',
+ story:{title:'我们的新家',en1:'Our new home',s:'上个月 我们 搬家 了 。 新 房子 在 一 个 很 安静 的 小区 里 。 我们 住 在 八 层 ， 每天 坐 电梯 。 昨天 电梯 坏了 ， 我们 只能 走 楼梯 ， 累 极了 ！ 家里 有 三 间 屋子 和 两 个 卫生间 。 爸爸 有 自己 的 办公室 。 我 最 喜欢 的 地方 是 沙发 ！',
+  en:'We moved last month. The new home is in a very quiet compound. We live on the eighth floor and take the lift every day. Yesterday the lift broke and we could only take the stairs. We were exhausted! The home has three rooms and two bathrooms. Dad has his own office. My favourite place is the sofa!'},
+ ask:{q:'昨天 他们 为什么 走 楼梯 ？',a:'电梯 坏了',o:['他们 想 锻炼','他们 住 在 一 层'],en:'Why did they take the stairs yesterday? The lift was broken.'},
+ scenes:{
+  fangzi(t){ D.tree(-134,0,1.1); D.house(16,0,1.62,WHITE,RED,t%4>2); [0,.5].forEach(q=>{ const p=(t*.3+q)%1; fade(1-p,()=>dot(84+p*20,-226-p*50,7+p*10,WHITE)); }); box(62,-226,18,40,2,WOOD); },
+  xiaoqu(t){ const l=.35+.3*Math.sin(t*.8); [[-128,150,WHITE],[-44,214,'#FFE7C2'],[44,176,WHITE],[128,232,'#FFE7C2']].forEach(([x,h,c])=>D.block(x,-22,72,h,c,l)); box(-180,-22,360,22,0,GREEN); [-88,0,88].forEach(x=>D.tree(x,-6,.62,'#0B6B45')); kid(t,lerp(-150,150,.5+.5*Math.sin(t*.35)),{s:.36,walk:t*8,shirt:RED}); },
+  anjing(t){ kid(t,-40,{s:1.12,shirt:RED,a:44,ba:134,face:{mouth:'flat',look:3}}); const [x,y]=H(-40,1.12); line([[x-6,y],[x-20,y-14]],8,SKIN); at(104,-176,0,1.05+wave(t,2.4,.04),()=>{ fill('M-34-14H-12L14-38V38L-12 14H-34z',INK); D.no(30,26,1.05); }); },
+  louti(t){ for(let i=0;i<7;i++) box(-168+i*48,-(i+1)*26,48*(7-i)+12,26,0,i%2?WHITE:PALE); const c=cyc(t,5.2), n=Math.min(6,c/.75), i=Math.floor(n), u=soft((n-i)*1.5), k=Math.min(6,i+u); const x=lerp(144,-144,k/6), y=-lerp(7,1,k/6)*26; kid(t,x,{s:.52,y,walk:c<4.5?c*8:null,shirt:RED,face:{look:-4}}); },
+  dianti(t){ const c=cyc(t,6), o=soft((c-.6)/.7)-soft((c-4)/.7), f=c>4.8||c<.3; box(-92,-236,184,236,4,GREY); box(-74,-206,148,206,0,DARK); g.save(); g.beginPath(); g.rect(-74,-206,148,206); g.clip(); kid(t,0,{s:.92,shirt:YEL}); box(-74-o*62,-206,74,206,0,WHITE); box(0+o*62,-206,74,206,0,PALE); line([[-o*62,-200],[-o*62,0]],2,GREY); g.restore(); box(-32,-232,64,22,5,INK); D.arrow(0,-215,0,-227,4,RED); box(112,-140,28,52,6,WHITE); dot(126,-125,7,RED); dot(126,-103,7,GREY); },
+  wuzi(t){ box(-166,-246,332,246,4,'#FFE7C2'); box(-166,-22,332,22,0,WOOD); box(-52,-214,96,84,4,WHITE); box(-44,-206,80,68,0,'#8AD4FF'); dot(20,-186,11,'#FF8A1F'); line([[-4,-206],[-4,-138]],4,WHITE); box(56,-66,106,44,6,RED); box(60,-84,40,24,8,WHITE); box(50,-104,9,84,3,WOOD); D.table(-116,72,62); D.cup(-116,-62,.7,BLUE); kid(t,-20,{s:.7,y:-20,shirt:GREEN,a:20+wave(t,2,6)}); [[104,-150,0],[-140,-170,2]].forEach(([x,y,p])=>D.spark(x,y,t,p)); },
+  weishengjian(t){ D.door(-90,0,84,186); at(-90,-118,0,1,()=>{ box(-34,-26,68,46,6,BLUE); [-16,16].forEach((x,i)=>{ dot(x,-15,5,WHITE); i?fill('M16-8L27 10H5z',WHITE):box(-22,-8,12,20,3,WHITE); }); }); box(38,-126,46,58,6,WHITE); box(34,-134,54,12,5,PALE); fill('M34-64H120Q118-22 88-16V0H56V-16Q36-26 34-64z',WHITE); dot(80,-64,44,PALE,9); line([[126,-176],[126,-140]],4,GREY); dot(126,-134,16,WHITE); D.spark(130,-60,t,1); },
+  shafa(t){ D.sofa(-58,212,GREEN); kid(t,-70,{s:.88,y:-26,sit:1,shirt:RED,a:30,ba:20,face:{look:4,eyes:t%5>3.4?'happy':undefined}}); D.table(128,84,58); D.tv(128,-58,t,.72); },
+  shi(t){ box(-160,-240,320,240,4,PALE); D.board(0,-140,180,82); txt('101',-122,-196,24); D.table(0,236,72); g.save(); g.beginPath(); g.rect(-180,-300,360,228); g.clip(); kid(t,-54,{y:32,s:.92,shirt:BLUE,a:50,ba:-50+wave(t,.4,10),b:40,bb:-76,face:{look:3}}); g.restore(); D.laptop(52,-72,.62); },
+  banjia(t){ const c=cyc(t,5), x=lerp(-150,54,clamp(c/3.4)); D.house(116,0,.92,WHITE,BLUE,1); D.boxp(-146,0,.95); D.boxp(-104,0,.7); kid(t,x,{s:.94,walk:c<3.4?c*7:null,shirt:YEL,pants:RED,a:58,ba:52,b:-34,bb:-54,face:{look:4}}); D.boxp(x+46,-82,.92); }
+ }
+});
