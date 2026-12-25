@@ -378,6 +378,8 @@ CARDS.forEach(c=>{ const p=PAL[c.pal]; c.bg=p[4]; c.fg=c.fg||'#FFF6E8'; c.ac=c.a
 const KEY='bible-matthew-19';
 let S={at:0,far:0,saved:[],ans:{},time:{},looked:{},opened:0};
 try{ S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}; }catch(e){}
+// reads: times read from the first card to the end. lap: a reading that began at the first card is under way.
+if(S.reads==null){ S.reads=S.far>=CARDS.length-1?1:0; S.lap=!S.reads; }
 const store=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 
 /* ---------- 6. RENDER ---------- */
@@ -469,7 +471,9 @@ function go(i,smooth=true){
 function arrive(i){
   if(i===cur) return;
   tick();
-  const was=cur; cur=i; S.at=i; S.far=Math.max(S.far,i); store();
+  const was=cur; cur=i; S.at=i; S.far=Math.max(S.far,i);
+  if(i===0) S.lap=true; else if(CARDS[i].end&&S.lap){ S.reads++; S.lap=false; }
+  store();
   [...cards()].forEach((el,j)=>{ el.classList.toggle('on',j===i); if(j===i) el.classList.add('seen'); });
   t0=performance.now(); held=0;
   $('meta[name=theme-color]').content=CARDS[i].bg;
@@ -567,7 +571,7 @@ app.addEventListener('click',e=>{
   else if(q('.count')||q('#res')) results();
   else if(q('[data-x]')) close();
   else if(b=q('[data-copy]')){ const t=sheet.querySelector('textarea'); t.select(); document.execCommand('copy'); b.textContent='Copied'; }
-  else if(q('[data-reset]')){ S={at:0,far:0,saved:[],ans:{},time:{},looked:{},opened:0}; cur=-1; since=0; store(); setSound(false); close(); render(); observe(); fit(); go(0,false); arrive(0); }
+  else if(q('[data-reset]')){ S={at:0,far:0,saved:[],ans:{},time:{},looked:{},opened:0,reads:0,lap:true}; cur=-1; since=0; store(); setSound(false); close(); render(); observe(); fit(); go(0,false); arrive(0); }
 });
 addEventListener('keydown',e=>{
   if(e.key==='Escape') return sheet.classList.contains('open')?close():closeBook();
